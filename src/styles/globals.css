@@ -1,0 +1,91 @@
+/* Reduz lacunas/letras automaticamente se a palavra for muito longa em telas grandes */
+.word-auto-shrink {
+  max-width: 100%;
+}
+@media (min-width: 900px) {
+  .word-auto-shrink {
+    max-width: 900px;
+  }
+  .word-auto-shrink .flex-col.items-center > div:first-child {
+    font-size: clamp(0.7rem, 2vw, 1.5rem) !important;
+    width: clamp(18px, 3vw, 48px) !important;
+    height: clamp(22px, 3vw, 56px) !important;
+  }
+  .word-auto-shrink .flex-col.items-center > div:last-child {
+    width: clamp(18px, 3vw, 48px) !important;
+    height: 2px !important;
+  }
+}
+/* Permite quebra de linha apenas entre palavras (em espaços) em telas pequenas */
+.word-break-on-space {
+  flex-wrap: wrap !important;
+  white-space: normal !important;
+  overflow-x: visible !important;
+}
+/* Prevent word letter gaps from wrapping or breaking on small screens */
+.word-no-break {
+  flex-wrap: nowrap !important;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased text-gray-800;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 p-6;
+  }
+  
+  .input-field {
+    @apply border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+}
+
+/* Mobile keyboard detection */
+@supports (padding: max(0px)) {
+  .word-section-responsive {
+    /* Ajusta altura quando teclado móvel está aberto */
+    @apply max-h-48 md:max-h-none overflow-y-auto;
+  }
+  
+  /* Em mobile, reduz tamanho quando em viewport pequena (teclado aberto) */
+  @media (max-height: 600px) {
+    .word-section-responsive {
+      @apply max-h-32 text-sm;
+    }
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Hangman animations */
+.hangman-part {
+  stroke: #4b5563;
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+}
